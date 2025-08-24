@@ -1,0 +1,23 @@
+{
+  "name": "casestudy-alptugildiz",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@vaadin/router": "^2.0.0",
+    "flag-icons": "^7.5.0",
+    "lit": "^3.3.1",
+    "redux": "^5.0.1",
+    "reselect": "^5.1.1",
+    "save-dev": "^0.0.1-security",
+    "vite": "^7.1.3"
+  }
+}
