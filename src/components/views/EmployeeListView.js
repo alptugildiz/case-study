@@ -1,8 +1,6 @@
-// @ts-nocheck
 import { LitElement, html, css } from "lit";
 import { t } from "../../locales/i18n.js";
 import { icons } from "../../assets/icons/index.js";
-/** @typedef {import('../../types/employee.js').Employee} Employee */
 
 export class EmployeeListView extends LitElement {
   static properties = { items: { type: Array } };
@@ -16,19 +14,17 @@ export class EmployeeListView extends LitElement {
       width: 100%;
       height: 100%;
     }
-    /* GRID */
     .list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr)); /* desktop 2 sütun */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
     @media (max-width: 920px) {
       .list {
         grid-template-columns: 1fr;
-      } /* mobil 1 sütun */
+      }
     }
 
-    /* CARD */
     .card {
       background: var(--surface, #fff);
       border: 1px solid var(--border, #e6e6e6);
@@ -40,11 +36,10 @@ export class EmployeeListView extends LitElement {
       margin-top: 0;
     }
 
-    /* İç düzen: solda/sağda alanlar */
     .meta {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px 28px; /* row gap, column gap */
+      gap: 18px 28px;
     }
     @media (max-width: 520px) {
       .meta {
@@ -63,13 +58,11 @@ export class EmployeeListView extends LitElement {
       font-size: 14px;
       color: var(--text, #1a1a1a);
     }
-    /* İsimler daha baskın */
     .value.name {
       font-weight: 700;
       font-size: 16px;
     }
 
-    /* Actions */
     .actions {
       margin-top: 14px;
       display: flex;
@@ -102,7 +95,7 @@ export class EmployeeListView extends LitElement {
     }
 
     .btn-edit {
-      background: #8a8ab8; /* morumsu mavi */
+      background: #8a8ab8;
       border-color: #8a8ab8;
       color: #fff;
     }
@@ -122,7 +115,6 @@ export class EmployeeListView extends LitElement {
 
   constructor() {
     super();
-    /** @type {Employee[]} */
     this.items = [];
     window.addEventListener("lang-changed", () => this.requestUpdate());
   }
@@ -149,7 +141,6 @@ export class EmployeeListView extends LitElement {
           (e) => html`
             <div class="card">
               <div class="meta">
-                <!-- İsimler -->
                 <div class="field">
                   <span class="label">${t("form.firstName")}</span>
                   <span class="value name">${e.firstName}</span>
@@ -159,7 +150,6 @@ export class EmployeeListView extends LitElement {
                   <span class="value name">${e.lastName}</span>
                 </div>
 
-                <!-- Tarihler -->
                 <div class="field">
                   <span class="label">${t("form.dateOfEmployment")}</span>
                   <span class="value">${e.dateOfEmployment}</span>
@@ -169,7 +159,6 @@ export class EmployeeListView extends LitElement {
                   <span class="value">${e.dateOfBirth}</span>
                 </div>
 
-                <!-- İletişim -->
                 <div class="field">
                   <span class="label">${t("form.phone")}</span>
                   <span class="value">${e.phone}</span>
@@ -179,7 +168,6 @@ export class EmployeeListView extends LitElement {
                   <span class="value">${e.email}</span>
                 </div>
 
-                <!-- Departman / Pozisyon -->
                 <div class="field">
                   <span class="label">${t("form.department")}</span>
                   <span class="value">${e.department}</span>

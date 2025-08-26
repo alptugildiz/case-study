@@ -14,42 +14,55 @@ const normalize = (s) => (s ?? "").toString().toLowerCase().trim();
 
 export const selectFilteredEmployees = createSelector(
   [selectAllEmployees, selectQuery],
-  (employees, q) => {
-    const nq = normalize(q);
-    if (!nq) return employees;
+  (list, query) => {
+    const q = normalize(query);
+    if (!q) return list;
+    return list.filter((e) => {
+      const f = (v) => normalize(v).includes(q);
+      return (
+        f(e.firstName) ||
+        f(e.lastName) ||
+        f(e.email) ||
+        f(e.phone) ||
+        f(e.department) ||
+        f(e.position)
+      );
+    });
+  }
+);
 
-    return employees.filter((e) => {
-      const hay = [
-        e.firstName,
-        e.lastName,
-        e.email,
-        e.phone,
-        e.department,
-        e.position,
-      ]
-        .map(normalize)
-        .join(" ");
-      return hay.includes(nq);
+// --- SIRALAMA (önce bunu tanımlıyoruz) ---
+export const selectSortedEmployees = createSelector(
+  [selectFilteredEmployees, selectSortDir],
+  (list, dir) => {
+    const asc = dir !== "desc";
+    return [...list].sort((a, b) => {
+      const ln = normalize(a.lastName).localeCompare(normalize(b.lastName));
+      if (ln !== 0) return asc ? ln : -ln;
+      const fn = normalize(a.firstName).localeCompare(normalize(b.firstName));
+      return asc ? fn : -fn;
     });
   }
 );
 
 export const selectPagedEmployees = createSelector(
-  [selectFilteredEmployees, selectPage, selectPageSize],
-  (rows, page, size) => {
-    const start = (page - 1) * size;
-    return rows.slice(start, start + size);
+  [selectSortedEmployees, selectPage, selectPageSize],
+  (list, page, size) => {
+    const totalPages = Math.max(1, Math.ceil((list.length || 0) / (size || 1)));
+    const p = Math.min(Math.max(1, page || 1), totalPages);
+    const start = (p - 1) * (size || 1);
+    return list.slice(start, start + (size || 1));
   }
 );
 
 export const selectTotalCount = createSelector(
   [selectFilteredEmployees],
-  (rows) => rows.length
+  (list) => list.length
 );
 
 export const selectTotalPages = createSelector(
   [selectTotalCount, selectPageSize],
-  (count, size) => Math.max(1, Math.ceil(count / size))
+  (count, size) => Math.max(1, Math.ceil((count || 0) / (size || 1)))
 );
 
 export const selectEmployeeById = (root, id) =>

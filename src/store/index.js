@@ -1,32 +1,53 @@
-import { createStore, combineReducers } from 'redux';
+import { legacy_createStore as createStore, combineReducers } from 'redux';
 import { employeesReducer } from './employees/reducer.js';
 
 const STORAGE_KEY = 'employees';
 
-function loadFromStorage() {
+function loadEmployeesFromStorage() {
   try {
+    if (typeof localStorage === 'undefined') return null;
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 const rootReducer = combineReducers({
-  employees: employeesReducer
+  employees: employeesReducer,
 });
 
-// sadece employees dizisini persist edelim (UI state anlık kalsın)
-const preloaded = loadFromStorage();
-const preloadedState = preloaded ? { employees: { ...employeesReducer(undefined, {type:'@@INIT'}), employees: preloaded } } : undefined;
+const initialRootState = rootReducer(undefined, { type: '@@INIT' });
 
-export const store = createStore(
-  rootReducer,
-  preloadedState,
-  window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
-);
+const preloadedEmployees = loadEmployeesFromStorage();
+
+const preloadedState = preloadedEmployees
+  ? {
+      ...initialRootState,
+      employees: {
+        ...initialRootState.employees,
+        employees: preloadedEmployees,
+      },
+    }
+  : initialRootState;
+
+const devtools =
+  typeof window !== 'undefined' && window.__REDUX_DEVTOOLS_EXTENSION__
+    ? window.__REDUX_DEVTOOLS_EXTENSION__()
+    : undefined;
+
+export const store = createStore(rootReducer, preloadedState, devtools);
 
 store.subscribe(() => {
-  const state = store.getState();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.employees.employees));
-  } catch {}
+    if (typeof localStorage === 'undefined') return;
+    const state = store.getState();
+    const list = state?.employees?.employees ?? [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
+  }
 });
+
+export { rootReducer };
+export default store;

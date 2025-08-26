@@ -11,7 +11,6 @@ export class EmployeeTableView extends LitElement {
       display: block;
     }
 
-    /* Beyaz yüzey + hafif çerçeve */
     .table-wrap {
       background: var(--surface, #fff);
       border: 1px solid var(--border, #e5e5e5);
@@ -70,15 +69,11 @@ export class EmployeeTableView extends LitElement {
       background: #fff2e8;
     }
 
-    /* --- Responsive --- */
-    /* Orta ekran: yatay kaydırma gerekirse sarmala */
     @media (max-width: 960px) {
       .table-wrap {
         overflow: auto;
       }
     }
-
-    /* Küçük ekran: tabloyu "stacked card" görünüme çevir */
     @media (max-width: 640px) {
       .table-wrap {
         overflow: visible;
@@ -109,7 +104,6 @@ export class EmployeeTableView extends LitElement {
         align-items: center;
         padding: 10px 0;
       }
-      /* sol tarafta etiket */
       tbody td::before {
         content: attr(data-label);
         font-weight: 600;
@@ -118,7 +112,6 @@ export class EmployeeTableView extends LitElement {
         margin-right: 8px;
       }
 
-      /* actions sağa hizalansın */
       td.actions {
         justify-content: flex-end;
         padding-top: 8px;
